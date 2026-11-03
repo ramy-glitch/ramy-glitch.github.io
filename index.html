@@ -139,6 +139,12 @@
       </article>
 
       <article>
+        <h3><a href="https://github.com/ramy-glitch/Desktriage">Desktriage, escalated-ticket triage</a></h3>
+        <p class="kicker">Proof of concept · 2026</p>
+        <p>Built the service that triages a ticket an assistant could not answer. FastAPI validates it and queues it in PostgreSQL. A worker runs a two-head BiLSTM and routes to a team only when the category or priority confidence clears 0.30; otherwise a person reviews it. The decision is stored and posted to a webhook that ignores a repeat. On the held-out 225 of 1,500 synthetic tickets, category F1 was 0.95 and priority F1 was 0.97. The gate sent 12 of 225 to review, and none of the tickets it routed disagreed with the synthetic label. The labels are templates, not real escalations. The four services are published Docker images. I plan to integrate it with Deskline.</p>
+      </article>
+
+      <article>
         <h3><a href="https://github.com/ramy-glitch/Deskline">Deskline, healthcare policy-navigation RAG</a></h3>
         <p class="kicker">Proof of concept · 2026</p>
         <p>Took this proof of concept through discovery, alpha and UAT, with the acceptance rules fixed before the scores. Answers only from the matching NHS section, signposts clinical questions, and opens a ticket when the section is unclear or the pages do not support the claim. On 22 frozen questions, faithfulness was 0.93 against a 0.8 bar. Routing was 13 of 22, and two UAT calls answered when they should have ticketed. An Azure Container Apps rollout in UK South was deleted before the billable parts.</p>
